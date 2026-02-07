@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Boîte d’Archive – Project Dashboard</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family:
+          system-ui,
+          -apple-system,
+          Segoe UI,
+          Roboto;
+        background: #0b0c10;
+        color: #eaeaf0;
+      }
+      .wrap {
+        max-width: 900px;
+        margin: auto;
+        padding: 24px;
+      }
+      h1,
+      h2 {
+        font-weight: 600;
+      }
+      h1 {
+        font-size: 26px;
+      }
+      h2 {
+        font-size: 18px;
+        margin-top: 28px;
+      }
+      .box {
+        background: #12131a;
+        border: 1px solid #1f2230;
+        border-radius: 14px;
+        padding: 18px;
+        margin-top: 12px;
+      }
+      ul {
+        padding-left: 18px;
+      }
+      li {
+        margin: 8px 0;
+      }
+      .countdown {
+        font-size: 20px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+      }
+      .done {
+        color: #7dffb2;
+      }
+      .todo {
+        color: #ffb86b;
+      }
+      .note {
+        color: #a1a1b3;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="wrap">
+      <h1>Boîte d’Archive — Project Dashboard</h1>
+
+      <div class="box">
+        <h2>⏳ Countdown to Ramadan Launch</h2>
+        <div class="countdown" id="countdown"></div>
+        <div class="note">Adjust date if Ramadan announcement changes.</div>
+      </div>
+
+      <div class="box">
+        <h2>Phase 1 — Foundation</h2>
+        <ul>
+          <li class="done">Define concept & universe</li>
+          <li class="done">Create Case 01</li>
+          <li class="todo">Write Case 02</li>
+          <li class="todo">Write Case 03</li>
+          <li class="todo">Finalize rules.md</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h2>Phase 2 — Product</h2>
+        <ul>
+          <li class="done">Game HTML page</li>
+          <li class="todo">Submission storage (Sheets / backend)</li>
+          <li class="todo">Result & reveal template</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h2>Phase 3 — Marketing</h2>
+        <ul>
+          <li class="done">Pisiron persona defined</li>
+          <li class="todo">3 teaser videos</li>
+          <li class="todo">Launch date announcement</li>
+          <li class="todo">UGC reactions strategy</li>
+        </ul>
+      </div>
+
+      <div class="box">
+        <h2>Launch Rules</h2>
+        <ul>
+          <li>No real names</li>
+          <li>No political accusations</li>
+          <li>Fixed reveal dates</li>
+          <li>Community discussion encouraged</li>
+        </ul>
+      </div>
+    </div>
+
+    <script>
+      // Ramadan estimated start (adjust if needed)
+      const RAMADAN = new Date("2026-02-19T00:00:00+01:00");
+      const el = document.getElementById("countdown");
+
+      function tick() {
+        const now = new Date();
+        const diff = RAMADAN - now;
+        if (diff <= 0) {
+          el.textContent = "🚀 Ramadan Started — Launch Window Open";
+          return;
+        }
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        el.textContent = `${d} days ${h}h ${m}m`;
+      }
+
+      setInterval(tick, 60000);
+      tick();
+    </script>
+  </body>
+</html>

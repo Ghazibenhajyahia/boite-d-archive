@@ -1,0 +1,11 @@
+project_id = "boite-archive-mvp"
+
+[functions.submit_case]
+verify_jwt = false
+
+[functions.get_case_public]
+verify_jwt = false
+
+[functions.reveal_scheduler]
+verify_jwt = false
+

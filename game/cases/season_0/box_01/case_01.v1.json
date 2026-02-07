@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "season": 0,
+  "boxCode": "S0B1",
+  "caseCode": "CASE_01",
+  "slug": "case_01",
+  "version": 1,
+  "locale": "ar-TN",
+  "tone": "cinematic_archive_derja_light",
+  "title": "Bab Msekkar fi Medina",
+  "schedule": {
+    "opensAt": "2026-02-20T18:00:00+01:00",
+    "closesAt": "2026-02-27T20:00:00+01:00",
+    "revealAt": "2026-02-27T22:00:00+01:00",
+    "timezone": "Africa/Tunis"
+  },
+  "narrative": {
+    "pisironHook": "ma ta3refch el qadhaya?",
+    "summary": "A locked-room death in the old medina. No witness saw entry or exit, but details contradict the main testimony.",
+    "playerGoal": "Choose the suspect, one key clue, and submit reasoning with explicit logic."
+  },
+  "suspects": [
+    {
+      "code": "s1",
+      "displayName": "Salma",
+      "summary": "Spouse and primary heir."
+    },
+    {
+      "code": "s2",
+      "displayName": "Youssef",
+      "summary": "Workshop partner with money dispute."
+    },
+    {
+      "code": "s3",
+      "displayName": "Khaled",
+      "summary": "Neighbor with recurring conflict."
+    }
+  ],
+  "clues": [
+    {
+      "code": "c1",
+      "title": "Key and lock",
+      "body": "The lock type can appear closed from inside even after staged movement."
+    },
+    {
+      "code": "c2",
+      "title": "Warm lantern",
+      "body": "The courtyard lantern was still warm at dawn despite testimony claiming no movement."
+    },
+    {
+      "code": "c3",
+      "title": "Flipped rug",
+      "body": "A rug near the side door was upside down in a way residents would notice."
+    },
+    {
+      "code": "c4",
+      "title": "Ledger entry",
+      "body": "A high-value sale was recorded without buyer identification."
+    },
+    {
+      "code": "c5",
+      "title": "Bakery witness",
+      "body": "A woman was seen leaving at dawn and returning later."
+    }
+  ],
+  "guidedQuestions": [
+    "Why is a locked door not enough by itself?",
+    "Which clue best contradicts the core testimony?",
+    "Who has motive plus method plus timeline opportunity?"
+  ],
+  "solution": {
+    "culpritCode": "s1",
+    "keyClueCode": "c2",
+    "explanationMd": "Final reveal copy goes here. Keep logic explicit and reproducible from published clues."
+  },
+  "fairnessRules": [
+    "Culprit must be inferable from at least two independent clues.",
+    "No hidden evidence outside published dossier.",
+    "At least one clue must eliminate each non-culprit suspect."
+  ],
+  "policy": {
+    "fictionOnly": true,
+    "allowSexualCrime": false,
+    "allowRealPoliticalFigure": false,
+    "allowRealNameAccusation": false
+  },
+  "meta": {
+    "author": "internal",
+    "reviewers": [],
+    "changeNote": "Initial structured conversion from prototype HTML case_01."
+  }
+}
+

@@ -1,0 +1,1090 @@
+﻿<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Boîte d’Archive — قضية 01</title>
+
+    <style>
+      :root {
+        --bg: #07080b;
+        --panel: #0e1016;
+        --text: #e7e7ea;
+        --muted: #a9abb3;
+        --accent: #d9d1b3;
+        --danger: #ff4d6d;
+        --ok: #7dffb2;
+        --line: rgba(255, 255, 255, 0.08);
+        --shadow: 0 18px 60px rgba(0, 0, 0, 0.6);
+        --radius: 18px;
+        --mono:
+          ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+          "Liberation Mono", "Courier New", monospace;
+        --sans:
+          system-ui, -apple-system, Segoe UI, Roboto, "Noto Sans Arabic",
+          "Noto Kufi Arabic", "Helvetica Neue", Arial, "Apple Color Emoji",
+          "Segoe UI Emoji";
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family: var(--sans);
+        color: var(--text);
+        background:
+          radial-gradient(
+            1200px 800px at 70% -10%,
+            rgba(217, 209, 179, 0.1),
+            transparent 60%
+          ),
+          radial-gradient(
+            900px 700px at 20% 0%,
+            rgba(255, 77, 109, 0.08),
+            transparent 55%
+          ),
+          radial-gradient(
+            700px 500px at 50% 120%,
+            rgba(125, 255, 178, 0.06),
+            transparent 60%
+          ),
+          var(--bg);
+        overflow-x: hidden;
+      }
+
+      /* film grain */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.25'/%3E%3C/svg%3E");
+        mix-blend-mode: overlay;
+        opacity: 0.1;
+      }
+
+      a {
+        color: inherit;
+      }
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 22px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 14px 0 6px;
+      }
+      .brand {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+      }
+      .brand .top {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .badge {
+        border: 1px solid var(--line);
+        padding: 6px 10px;
+        border-radius: 999px;
+        font-family: var(--mono);
+        letter-spacing: 0.04em;
+        font-size: 12px;
+        color: var(--muted);
+        background: rgba(255, 255, 255, 0.03);
+        backdrop-filter: blur(8px);
+      }
+      .title {
+        font-size: 20px;
+        letter-spacing: 0.02em;
+      }
+      .subtitle {
+        color: var(--muted);
+        font-size: 13px;
+        font-family: var(--mono);
+      }
+      .tools {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      button,
+      .btn {
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--text);
+        padding: 10px 12px;
+        border-radius: 12px;
+        cursor: pointer;
+        font-family: var(--mono);
+        font-size: 12px;
+        letter-spacing: 0.03em;
+        transition:
+          0.2s transform,
+          0.2s background,
+          0.2s border;
+        user-select: none;
+      }
+      button:hover,
+      .btn:hover {
+        transform: translateY(-1px);
+        background: rgba(255, 255, 255, 0.06);
+        border-color: rgba(255, 255, 255, 0.18);
+      }
+      button:active,
+      .btn:active {
+        transform: translateY(0px);
+      }
+      .btn.danger {
+        border-color: rgba(255, 77, 109, 0.35);
+      }
+      .btn.ok {
+        border-color: rgba(125, 255, 178, 0.35);
+      }
+      .grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 18px;
+        margin-top: 14px;
+      }
+      @media (max-width: 920px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .panel {
+        background: linear-gradient(
+          180deg,
+          rgba(255, 255, 255, 0.03),
+          rgba(255, 255, 255, 0.01)
+        );
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        box-shadow: var(--shadow);
+        overflow: hidden;
+        position: relative;
+      }
+      .panel::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: radial-gradient(
+          800px 220px at 50% 0%,
+          rgba(217, 209, 179, 0.1),
+          transparent 60%
+        );
+        opacity: 0.65;
+      }
+      .panel .inner {
+        position: relative;
+        padding: 18px;
+      }
+      .h {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 10px;
+        margin-bottom: 10px;
+      }
+      .h h2 {
+        margin: 0;
+        font-size: 16px;
+        letter-spacing: 0.03em;
+      }
+      .h small {
+        font-family: var(--mono);
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .line {
+        height: 1px;
+        background: var(--line);
+        margin: 14px 0;
+      }
+      .p {
+        color: var(--text);
+        line-height: 1.9;
+        font-size: 14px;
+      }
+      .muted {
+        color: var(--muted);
+      }
+      .mono {
+        font-family: var(--mono);
+      }
+      .k {
+        display: inline-block;
+        padding: 0.18em 0.55em;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.03);
+        font-family: var(--mono);
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .cards {
+        display: grid;
+        gap: 10px;
+      }
+      .card {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        background: rgba(0, 0, 0, 0.22);
+        padding: 12px 12px;
+      }
+      .card .t {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        align-items: baseline;
+      }
+      .card .t strong {
+        font-size: 14px;
+      }
+      .card .t span {
+        font-size: 12px;
+        color: var(--muted);
+        font-family: var(--mono);
+      }
+      .card p {
+        margin: 8px 0 0;
+        color: var(--muted);
+        line-height: 1.8;
+        font-size: 13px;
+      }
+      .clues {
+        display: grid;
+        gap: 8px;
+      }
+      .clue {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        border: 1px dashed rgba(255, 255, 255, 0.14);
+        border-radius: 14px;
+        padding: 10px 12px;
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .clue .dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 999px;
+        margin-top: 6px;
+        background: rgba(217, 209, 179, 0.9);
+        box-shadow: 0 0 0 3px rgba(217, 209, 179, 0.12);
+        flex: 0 0 auto;
+      }
+      .clue b {
+        display: block;
+        font-size: 13px;
+      }
+      .clue div {
+        color: var(--muted);
+        line-height: 1.7;
+        font-size: 13px;
+      }
+      .form {
+        display: grid;
+        gap: 10px;
+      }
+      input,
+      select,
+      textarea {
+        width: 100%;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: rgba(0, 0, 0, 0.28);
+        padding: 12px 12px;
+        color: var(--text);
+        font-family: var(--sans);
+        outline: none;
+        transition: 0.2s border;
+      }
+      textarea {
+        min-height: 110px;
+        resize: vertical;
+      }
+      input:focus,
+      select:focus,
+      textarea:focus {
+        border-color: rgba(217, 209, 179, 0.45);
+      }
+      label {
+        font-size: 12px;
+        color: var(--muted);
+        font-family: var(--mono);
+      }
+      .row {
+        display: grid;
+        gap: 10px;
+        grid-template-columns: 1fr 1fr;
+      }
+      @media (max-width: 520px) {
+        .row {
+          grid-template-columns: 1fr;
+        }
+      }
+      .mini {
+        display: flex;
+        gap: 10px;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .status {
+        font-family: var(--mono);
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      /* Cinematic intro overlay */
+      .intro {
+        position: fixed;
+        inset: 0;
+        background:
+          radial-gradient(
+            900px 600px at 50% 20%,
+            rgba(217, 209, 179, 0.12),
+            transparent 60%
+          ),
+          linear-gradient(180deg, rgba(0, 0, 0, 0.92), rgba(0, 0, 0, 0.78));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 999;
+      }
+      .intro.hidden {
+        display: none;
+      }
+      .intro .box {
+        width: min(880px, 92vw);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 18px;
+        background: rgba(10, 12, 16, 0.72);
+        box-shadow: var(--shadow);
+        padding: 18px;
+        position: relative;
+        overflow: hidden;
+      }
+      .scan {
+        position: absolute;
+        left: -20%;
+        top: 0;
+        height: 100%;
+        width: 40%;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          rgba(217, 209, 179, 0.2),
+          transparent
+        );
+        transform: skewX(-18deg);
+        animation: scan 2.6s linear infinite;
+        opacity: 0.75;
+      }
+      @keyframes scan {
+        0% {
+          transform: translateX(-120%) skewX(-18deg);
+        }
+        100% {
+          transform: translateX(420%) skewX(-18deg);
+        }
+      }
+      .glitch {
+        font-family: var(--mono);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .intro h1 {
+        margin: 10px 0 8px;
+        font-size: 20px;
+        letter-spacing: 0.04em;
+      }
+      .intro p {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.85;
+        font-size: 13px;
+      }
+      .terminal {
+        margin-top: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        border-radius: 14px;
+        background: rgba(0, 0, 0, 0.35);
+        padding: 12px;
+        font-family: var(--mono);
+        font-size: 12px;
+        line-height: 1.8;
+        color: #cdd0d8;
+        position: relative;
+      }
+      .blink {
+        animation: blink 1s steps(2, end) infinite;
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      .intro .actions {
+        margin-top: 14px;
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: flex-start;
+      }
+      .redact {
+        display: inline-block;
+        padding: 0 0.35em;
+        border-radius: 8px;
+        background: rgba(0, 0, 0, 0.7);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        font-family: var(--mono);
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Cinematic Intro -->
+    <div class="intro" id="intro">
+      <div class="box">
+        <div class="scan"></div>
+        <div class="glitch">ARCHIVE ACCESS // TUN-OLD-MEDINA // CASE_01</div>
+        <h1>
+          الدخول ممنوع… أما <span class="redact">Pisiron</span> فتحلك الباب.
+        </h1>
+        <p>
+          "ما تعرفش الــ <b>قضايا</b>؟"
+          <br />
+          إقرأ الدوسي، ركّز في التفاصيل، وابعث استنتاجك… والحقّ يتكشف في وقتو.
+        </p>
+
+        <div class="terminal" id="term">
+          > establishing secure channel…<br />
+          > decrypting file: <b>باب مسكّر — المدينة</b><br />
+          > status: <span style="color: var(--danger)">ACCESS DENIED</span
+          ><br />
+          > override: <span style="color: var(--ok)">PISIRON_KEY FOUND</span
+          ><br />
+          > loading… <span class="blink">█</span>
+        </div>
+
+        <div class="actions">
+          <button class="btn ok" id="enterBtn">ندخل للدوسي</button>
+          <button class="btn danger" id="skipAnimBtn">Skip</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <header>
+        <div class="brand">
+          <div class="top">
+            <span class="badge">Boîte d’Archive</span>
+            <span class="badge">Pisiron</span>
+            <span class="badge">CASE_01</span>
+          </div>
+          <div class="title">قضية 01: باب مسكّر في المدينة العتيقة</div>
+          <div class="subtitle">
+            اقرا، فكّ، وابعث conclusion متاعك. الكشف في
+            <span id="revealDateLabel"></span>.
+          </div>
+        </div>
+
+        <div class="tools">
+          <button id="copyLinkBtn">Copy Link</button>
+          <button id="exportBtn">Export JSON</button>
+          <button id="resetBtn" class="btn danger">Reset</button>
+        </div>
+      </header>
+
+      <div class="grid">
+        <!-- Left: File -->
+        <section class="panel">
+          <div class="inner">
+            <div class="h">
+              <h2>الدوسي</h2>
+              <small class="mono">TUN / MEDINA / FILE</small>
+            </div>
+
+            <p class="p">
+              راجل تلقّى ميت في دارو في المدينة العتيقة.
+              <span class="k">الباب مسكّر من الداخل</span>. مرتو تقول: “تخاصمنا،
+              وهو تسكّر وحدو.” ما فما حتى شاهد شاف حد يدخل ولا يخرج… أما
+              التفاصيل تقول حاجة أخرى.
+            </p>
+
+            <div class="line"></div>
+
+            <div class="h">
+              <h2>القصة</h2>
+              <small class="mono">reconstruction</small>
+            </div>
+
+            <p class="p muted">
+              الدار قريبة لباب جديد، دار عربي قديم، وسطها ساحة صغيرة وباب خشب
+              تقيل. الهالك اسمو حسن، 47 سنة، يبيع في التحف وعايش بهدوء. مرتو
+              سلمى، 38 سنة، ما عندهمش صغار. الليلة اللي صارت فيها الحكاية،
+              تصارعوا على قطعة قديمة. حسن دخل لغرفة في آخر الدار وتسكّر. الصباح،
+              تلقّاتو سلمى ميت.
+            </p>
+
+            <div class="line"></div>
+
+            <div class="h">
+              <h2>المشتبه فيهم</h2>
+              <small class="mono">suspects_3</small>
+            </div>
+
+            <div class="cards">
+              <div class="card">
+                <div class="t">
+                  <strong>سلمى (الزوجة)</strong>
+                  <span>آخر شخص شافتو</span>
+                </div>
+                <p>صارت بينهم مشكلة. وهي الوريثة الأولى للدار والحاجة الكل.</p>
+              </div>
+              <div class="card">
+                <div class="t">
+                  <strong>يوسف (يخدم معاه)</strong>
+                  <span>يعرف الدار مليح</span>
+                </div>
+                <p>خلاف على فلوس وصفقة. وعندو access للورشة قبل.</p>
+              </div>
+              <div class="card">
+                <div class="t">
+                  <strong>خالد (الجار)</strong>
+                  <span>تشنّج قديم</span>
+                </div>
+                <p>ديما يشكي من “الحركة” ويقول فما دخول وخروج في وقت متأخر.</p>
+              </div>
+            </div>
+
+            <div class="line"></div>
+
+            <div class="h">
+              <h2>الإشارات</h2>
+              <small class="mono">clues</small>
+            </div>
+
+            <div class="clues">
+              <div class="clue">
+                <div class="dot"></div>
+                <div>
+                  <b>المفتاح</b>كان موجود من داخل الباب… ومعاه نوع قفل ينجم
+                  يتسكر “بالدوران” حتى كان موش مسكّر للآخر.
+                </div>
+              </div>
+              <div class="clue">
+                <div class="dot"></div>
+                <div>
+                  <b>الفانوس</b>في الساحة كان مازال سخون الصباح… رغم اللي قالت
+                  سلمى “ما قمتش من بلاصتي”.
+                </div>
+              </div>
+              <div class="clue">
+                <div class="dot"></div>
+                <div>
+                  <b>الزربية</b>قدّام باب آخر مقلوبة… غلطة صغيرة، أما موش متاع
+                  حد عايش في الدار.
+                </div>
+              </div>
+              <div class="clue">
+                <div class="dot"></div>
+                <div>
+                  <b>كراس الحسابات</b>في الورشة فيه “بيع قبل آخر الأسبوع” بمبلغ
+                  كبير… بلا اسم.
+                </div>
+              </div>
+              <div class="clue">
+                <div class="dot"></div>
+                <div>
+                  <b>الخبّاز</b>قال شاف “مرا” خرجت مع الفجر ورجعت بعد شوية…
+                  وسلما تقول ما خرجتش.
+                </div>
+              </div>
+            </div>
+
+            <div class="line"></div>
+
+            <div class="h">
+              <h2>أسئلة تساعدك</h2>
+              <small class="mono">guidance</small>
+            </div>
+
+            <div class="cards">
+              <div class="card">
+                <div class="t">
+                  <strong>1) علاش “الباب مسكّر” موش دليل كافي؟</strong>
+                  <span>logic</span>
+                </div>
+                <p>
+                  فكّر في مفاتيح، باب ثانوي، ولا “تمثيلية” بعد ما صار اللي صار.
+                </p>
+              </div>
+              <div class="card">
+                <div class="t">
+                  <strong>2) شنوّة أقوى حاجة تفضح الكذبة؟</strong>
+                  <span>one key clue</span>
+                </div>
+                <p>
+                  فانوس سخون؟ الزربية؟ شهادة الخبّاز؟ ولا كيفاش يتسكر القفل؟
+                </p>
+              </div>
+              <div class="card">
+                <div class="t">
+                  <strong>3) شكون عندو motive واضح؟</strong>
+                  <span>money / control</span>
+                </div>
+                <p>ورثة؟ صفقة؟ خوف من فضيحة؟</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Right: Submit -->
+        <aside class="panel">
+          <div class="inner">
+            <div class="h">
+              <h2>ابعت استنتاجك</h2>
+              <small class="mono">submit</small>
+            </div>
+
+            <div class="mini">
+              <div class="status" id="countdown"></div>
+              <div class="status">
+                ID: <span id="localId" class="mono"></span>
+              </div>
+            </div>
+
+            <div class="line"></div>
+
+            <form class="form" id="form">
+              <div class="row">
+                <div>
+                  <label>إسمك / pseudo</label>
+                  <input
+                    id="pseudo"
+                    maxlength="24"
+                    placeholder="مثال: farouk_13"
+                  />
+                </div>
+                <div>
+                  <label>المتهم</label>
+                  <select id="suspect">
+                    <option value="">اختار…</option>
+                    <option value="s1">سلمى</option>
+                    <option value="s2">يوسف</option>
+                    <option value="s3">خالد</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label>أقوى دليل (اختار واحد)</label>
+                <select id="keyClue">
+                  <option value="">اختار…</option>
+                  <option value="c1">المفتاح والقفل</option>
+                  <option value="c2">الفانوس السخون</option>
+                  <option value="c3">الزربية المقلوبة</option>
+                  <option value="c4">كراس الحسابات</option>
+                  <option value="c5">شهادة الخبّاز</option>
+                </select>
+              </div>
+
+              <div>
+                <label>شرحك (200–600 حرف تقريباً)</label>
+                <textarea
+                  id="reason"
+                  maxlength="900"
+                  placeholder="فسّر كيفاش تحب… أما ركّز: كيفاش الباب تسكّر من الداخل وشنو اللي ما يركّبش."
+                ></textarea>
+                <div class="mini">
+                  <span class="status"
+                    >حروف: <span id="chars">0</span>/900</span
+                  >
+                  <span class="status" id="saveState">—</span>
+                </div>
+              </div>
+
+              <div class="row">
+                <button type="submit" class="btn ok">Submit</button>
+                <button type="button" class="btn" id="saveBtn">
+                  Save Draft
+                </button>
+              </div>
+
+              <div class="card" id="resultCard" style="display: none">
+                <div class="t">
+                  <strong>تمّ التسجيل</strong>
+                  <span class="mono" id="stamp"></span>
+                </div>
+                <p id="resultText"></p>
+              </div>
+            </form>
+
+            <div class="line"></div>
+
+            <div class="h">
+              <h2>النتائج</h2>
+              <small class="mono">leaderboard</small>
+            </div>
+            <p class="p muted" style="margin-top: 0">
+              هنا تحطّ classement وقت تبدأ تستقبل submissions في الموقع الحقيقي.
+              حاليا الصفحة تخزّن submissions في جهازك فقط.
+            </p>
+
+            <div class="cards" id="board">
+              <div class="card">
+                <div class="t">
+                  <strong>Top Enquêteurs</strong>
+                  <span>coming soon</span>
+                </div>
+                <p>
+                  وقت الإطلاق: نركّبوا نظام نقاط (correct suspect + correct clue
+                  + reasoning).
+                </p>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <div style="height: 18px"></div>
+
+      <footer
+        class="muted mono"
+        style="text-align: center; font-size: 12px; padding: 10px 0 30px"
+      >
+        © Boîte d’Archive — Fiction only — No real names / no doxxing.
+      </footer>
+    </div>
+
+    <script src="./runtime-config.js"></script>
+    <script>
+      // ===============================
+      // CONFIG (change these)
+      // ===============================
+      // Reveal date/time (Tunis time). Example: Friday reveal at 22:00.
+      const REVEAL_AT = new Date("2026-03-06T22:00:00+01:00"); // change me
+
+      // Local storage key
+      const STORAGE_KEY = "boite_archive_case01_submission_v1";
+      const DEVICE_KEY = "boite_archive_device_id_v1";
+      const CASE_CODE = "CASE_01";
+      const CASE_SLUG = "case_01";
+
+      // Optional backend config injected by runtime-config.js
+      const runtimeConfig = window.BOITE_RUNTIME_CONFIG || {};
+      const SUPABASE_URL = (runtimeConfig.supabaseUrl || "").replace(/\/+$/, "");
+      const SUPABASE_ANON_KEY = runtimeConfig.supabaseAnonKey || "";
+      const SUBMIT_ENDPOINT = SUPABASE_URL
+        ? `${SUPABASE_URL}/functions/v1/submit_case`
+        : "";
+
+      // ===============================
+      // Intro controls
+      // ===============================
+      const intro = document.getElementById("intro");
+      const enterBtn = document.getElementById("enterBtn");
+      const skipAnimBtn = document.getElementById("skipAnimBtn");
+      const term = document.getElementById("term");
+
+      function hideIntro() {
+        intro.classList.add("hidden");
+      }
+
+      enterBtn.addEventListener("click", () => {
+        term.innerHTML =
+          "> verifying identity…<br/>" +
+          "> handshake ok<br/>" +
+          "> opening file… <span style='color:var(--ok)'>GRANTED</span><br/>" +
+          "> welcome, investigator <span class='blink'>█</span>";
+        setTimeout(hideIntro, 500);
+      });
+
+      skipAnimBtn.addEventListener("click", hideIntro);
+
+      // ===============================
+      // Helpers
+      // ===============================
+      const $ = (id) => document.getElementById(id);
+
+      function uid() {
+        // simple local id
+        return (
+          "TUN-" +
+          Math.random().toString(16).slice(2, 8).toUpperCase() +
+          "-" +
+          Date.now().toString().slice(-5)
+        );
+      }
+
+      function getOrCreateDeviceId() {
+        const existing = localStorage.getItem(DEVICE_KEY);
+        if (existing) return existing;
+        const created = `dev-${uid()}-${Math.random().toString(36).slice(2, 8)}`;
+        localStorage.setItem(DEVICE_KEY, created);
+        return created;
+      }
+
+      function fmtDate(d) {
+        try {
+          return new Intl.DateTimeFormat("fr-TN", {
+            dateStyle: "full",
+            timeStyle: "short",
+          }).format(d);
+        } catch {
+          return d.toLocaleString();
+        }
+      }
+
+      // ===============================
+      // Countdown
+      // ===============================
+      const countdownEl = $("countdown");
+      const revealDateLabel = $("revealDateLabel");
+
+      revealDateLabel.textContent = fmtDate(REVEAL_AT);
+
+      function tick() {
+        const now = new Date();
+        const ms = REVEAL_AT - now;
+        if (ms <= 0) {
+          countdownEl.innerHTML =
+            "⏳ الكشف: <span style='color:var(--ok)'>توّا</span>";
+          return;
+        }
+        const s = Math.floor(ms / 1000);
+        const dd = Math.floor(s / 86400);
+        const hh = Math.floor((s % 86400) / 3600);
+        const mm = Math.floor((s % 3600) / 60);
+        const ss = s % 60;
+        countdownEl.textContent = `⏳ الكشف بعد: ${dd}j ${hh}h ${mm}m ${ss}s`;
+        requestAnimationFrame(() => {
+          /* smooth */
+        });
+      }
+      setInterval(tick, 1000);
+      tick();
+
+      // ===============================
+      // Form logic
+      // ===============================
+      const form = $("form");
+      const pseudo = $("pseudo");
+      const suspect = $("suspect");
+      const keyClue = $("keyClue");
+      const reason = $("reason");
+      const chars = $("chars");
+      const saveState = $("saveState");
+      const resultCard = $("resultCard");
+      const resultText = $("resultText");
+      const stamp = $("stamp");
+      const localId = $("localId");
+
+      const myId = uid();
+      const deviceId = getOrCreateDeviceId();
+      localId.textContent = myId;
+
+      function updateChars() {
+        chars.textContent = reason.value.length;
+      }
+      reason.addEventListener("input", updateChars);
+      updateChars();
+
+      async function submitToBackend(payload) {
+        if (!SUBMIT_ENDPOINT || !SUPABASE_ANON_KEY) {
+          throw new Error("Missing backend runtime config.");
+        }
+
+        const response = await fetch(SUBMIT_ENDPOINT, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            apikey: SUPABASE_ANON_KEY,
+            Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+          },
+          body: JSON.stringify(payload),
+        });
+
+        let parsed;
+        try {
+          parsed = await response.json();
+        } catch {
+          parsed = {};
+        }
+
+        if (!response.ok) {
+          const message = parsed?.error || `Submission failed (${response.status})`;
+          throw new Error(message);
+        }
+
+        return parsed;
+      }
+
+      function saveDraft(showToast = true) {
+        const data = {
+          id: myId,
+          case: CASE_CODE,
+          slug: CASE_SLUG,
+          pseudo: pseudo.value.trim(),
+          suspect: suspect.value,
+          keyClue: keyClue.value,
+          reason: reason.value.trim(),
+          savedAt: new Date().toISOString(),
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        if (showToast) {
+          saveState.textContent = "Saved ✓";
+          setTimeout(() => (saveState.textContent = "—"), 1200);
+        }
+        return data;
+      }
+
+      function loadDraft() {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        try {
+          const data = JSON.parse(raw);
+          pseudo.value = data.pseudo || "";
+          suspect.value = data.suspect || "";
+          keyClue.value = data.keyClue || "";
+          reason.value = data.reason || "";
+          updateChars();
+          saveState.textContent = "Draft loaded";
+          setTimeout(() => (saveState.textContent = "—"), 1200);
+        } catch (e) {}
+      }
+      loadDraft();
+
+      $("saveBtn").addEventListener("click", () => saveDraft(true));
+
+      form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+
+        const p = pseudo.value.trim();
+        if (!p) {
+          alert("حط pseudo متاعك (أي اسم تحبو).");
+          return;
+        }
+        if (!suspect.value) {
+          alert("اختار المتهم.");
+          return;
+        }
+        if (!keyClue.value) {
+          alert("اختار أقوى دليل.");
+          return;
+        }
+        if (reason.value.trim().length < 80) {
+          alert("زيد فسّر شوية (على الأقل 80 حرف).");
+          return;
+        }
+
+        const data = saveDraft(false);
+        data.submittedAt = new Date().toISOString();
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+
+        let syncedToBackend = false;
+        let backendMessage = "";
+
+        if (SUBMIT_ENDPOINT && SUPABASE_ANON_KEY) {
+          saveState.textContent = "Syncing...";
+          try {
+            const response = await submitToBackend({
+              caseSlug: CASE_SLUG,
+              pseudo: data.pseudo,
+              suspectCode: data.suspect,
+              keyClueCode: data.keyClue,
+              reasoning: data.reason,
+              deviceId,
+              localId: myId,
+            });
+
+            syncedToBackend = true;
+            backendMessage = response?.submissionId
+              ? ` [#${response.submissionId.slice(0, 8)}]`
+              : "";
+            data.remoteSubmissionId = response?.submissionId || null;
+            data.remoteModerationState = response?.moderationState || null;
+            data.syncedAt = new Date().toISOString();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+            saveState.textContent = "Synced ✓";
+          } catch (error) {
+            console.error("submit_case error:", error);
+            saveState.textContent = "Saved local only";
+          }
+          setTimeout(() => (saveState.textContent = "—"), 2200);
+        }
+
+        // Show result
+        resultCard.style.display = "block";
+        stamp.textContent = fmtDate(new Date());
+        resultText.textContent = syncedToBackend
+          ? `وصلتنا conclusion متاعك يا ${p}${backendMessage}. توّا استنى الكشف في ${fmtDate(REVEAL_AT)}.`
+          : `Draft submitted locally يا ${p}. Backend sync will activate once runtime config is set.`;
+
+        // Optional: copy JSON to clipboard
+        try {
+          navigator.clipboard.writeText(JSON.stringify(data, null, 2));
+        } catch {}
+      });
+
+      // ===============================
+      // Export / Reset / Copy link
+      // ===============================
+      $("exportBtn").addEventListener("click", () => {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          alert("ما فما حتى submission محفوظة.");
+          return;
+        }
+        const blob = new Blob([raw], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "boite_archive_case01_submission.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      });
+
+      $("resetBtn").addEventListener("click", () => {
+        if (!confirm("متأكد؟ هذا يمسح الدرافـت والsubmission من جهازك."))
+          return;
+        localStorage.removeItem(STORAGE_KEY);
+        pseudo.value = "";
+        suspect.value = "";
+        keyClue.value = "";
+        reason.value = "";
+        updateChars();
+        resultCard.style.display = "none";
+        saveState.textContent = "Reset ✓";
+        setTimeout(() => (saveState.textContent = "—"), 1200);
+      });
+
+      $("copyLinkBtn").addEventListener("click", async () => {
+        const link = location.href.split("#")[0];
+        try {
+          await navigator.clipboard.writeText(link);
+          alert("Link copied ✓");
+        } catch {
+          prompt("Copy this:", link);
+        }
+      });
+    </script>
+  </body>
+</html>
+
+
+
+

@@ -1,0 +1,10 @@
+suspect_code,clue_code,relationship,strength,notes
+s1,c1,supports,weak,
+s1,c2,supports,strong,
+s1,c3,neutral,weak,
+s2,c1,neutral,weak,
+s2,c4,supports,weak,
+s2,c5,contradicts,medium,
+s3,c1,neutral,weak,
+s3,c3,supports,weak,
+s3,c2,contradicts,medium,

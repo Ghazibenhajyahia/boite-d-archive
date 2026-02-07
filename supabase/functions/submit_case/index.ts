@@ -1,4 +1,4 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import { createClient } from "@supabase/supabase-js";
 import {
   corsHeaders,
   errorResponse,
@@ -204,4 +204,3 @@ Deno.serve(async (req: Request): Promise<Response> => {
     return errorResponse(message, 500);
   }
 });
-

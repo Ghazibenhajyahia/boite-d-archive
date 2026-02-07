@@ -19,12 +19,16 @@ What is implemented in this repo now
 
 Quick start
 -----------
+0. Install tooling:
+   - `npm i -g deno`
+   - verify with `deno.cmd --version`
+   - use Supabase CLI via `npx supabase@latest`
 1. Create a Supabase project.
 2. Execute `supabase/migrations/20260207101500_init_core.sql`.
 3. Deploy functions:
-   - `supabase functions deploy submit_case`
-   - `supabase functions deploy get_case_public`
-   - `supabase functions deploy reveal_scheduler`
+   - `npx supabase@latest functions deploy submit_case`
+   - `npx supabase@latest functions deploy get_case_public`
+   - `npx supabase@latest functions deploy reveal_scheduler`
 4. Configure function secrets:
    - `SUPABASE_URL`
    - `SUPABASE_SERVICE_ROLE_KEY`

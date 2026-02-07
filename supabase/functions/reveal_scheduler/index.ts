@@ -1,4 +1,4 @@
-import { createClient } from "https://esm.sh/@supabase/supabase-js@2.49.1";
+import { createClient } from "@supabase/supabase-js";
 import {
   corsHeaders,
   errorResponse,
@@ -51,7 +51,9 @@ Deno.serve(async (req: Request): Promise<Response> => {
     );
     if (refreshError) throw refreshError;
 
-    const staleBefore = new Date(runAt.getTime() - 24 * 60 * 60 * 1000).toISOString();
+    const staleBefore = new Date(
+      runAt.getTime() - 24 * 60 * 60 * 1000,
+    ).toISOString();
     const { error: cleanupError } = await admin
       .from("rate_limits")
       .delete()
@@ -68,4 +70,3 @@ Deno.serve(async (req: Request): Promise<Response> => {
     return errorResponse(message, 500);
   }
 });
-

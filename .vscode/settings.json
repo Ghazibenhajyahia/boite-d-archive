@@ -1,0 +1,15 @@
+{
+  "deno.enable": true,
+  "deno.enablePaths": [
+    "supabase/functions"
+  ],
+  "deno.config": "./supabase/functions/deno.json",
+  "deno.lint": true,
+  "deno.suggest.imports.hosts": {
+    "https://deno.land": true,
+    "https://jsr.io": true
+  },
+  "typescript.validate.enable": false,
+  "javascript.validate.enable": false
+}
+
